@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto&display=swap');
+
+$breakpoints: (
+  mobile: 480px,
+  portrait: 768px,
+  landscape: 1024px,
+  laptop: 1280px,
+  desktop: 1920px
+);
+
+@mixin break($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    $max-width: map-get($breakpoints, $breakpoint);
+    @media screen and (max-width: $max-width) {
+      @content;
+    }
+  } @else {
+    @error "Invalid breakpoint: #{$breakpoint}.";
+  }
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: #2f2f2f;
+	font-family: "Bebas Neue";
+	overflow: hidden;
+}
+
+
+#grid {
+	display: grid;
+	width: 100%;
+	padding-inline: 2rem;
+	background: linear-gradient(0deg, #000 50%, #BF6734 50%);
+	grid-template-columns: repeat(12, 1fr);
+	grid-template-rows: repeat(10, 1fr);
+	
+	h1 {
+		grid-area: 1 / 1 / 4 / 6;
+		font-size: 12rem;
+		width: fit-content;
+	}
+
+	span {
+		color: white;
+	}
+	
+	img {
+		grid-area: 1 / 5 / 10 / 13;
+		width: 90%;
+		height: auto;
+		justify-self: center;
+		margin-left: 4rem;
+	}
+	
+	h2 {
+		grid-area: 3 / 1 / 6 / 6;
+		font-size: 6rem;
+		line-height: 5rem;
+		color: white;
+		align-self: end;
+	}
+	
+	p {
+		grid-area: 6 / 1 / 9 / 6;
+		font-family: "Roboto";
+		font-size: 2rem;
+		color: white;
+	}
+	
+	#btns {
+		grid-area: 6 / 11 / 10 / 13;
+		align-self: end;
+		justify-self: end;
+		margin-bottom: 3rem;
+		
+		#btnText {
+			color: #BF6734;
+			font-size: 12rem;
+			line-height: 10rem;
+			font-family: "Bebas Neue";
+		}
+	
+		button {
+			background: none;
+			border: 2px solid white;
+			width: 50%;
+			height: 3rem;
+			color: white;
+			font-size: 2rem;
+		
+			#btnLft { 
+				border-right: 1px solid white;
+			}
+		
+			#btnRgt {
+				border-left: 1px solid white;
+			}
+		}
+	}
+	
+	@include break(laptop) {
+	
+		padding-inline: 1rem;
+	
+		h1 {
+			font-size: 8rem;
+			}
+
+		h2 {
+			font-size: 4rem;
+			line-height: 4rem;
+		}
+	
+		p {
+			font-size: 1.5rem;
+		}
+		
+		#btns {
+			grid-area: 7 / 11 / 11 / 13;
+			margin-bottom: 4rem;
+			
+			#btnText {
+				font-size: 10rem;
+				line-height: 8rem;
+			}
+	
+			button {
+				height: 3rem;
+				font-size: 1rem;
+			}
+		}
+	}
+	
+	@include break(landscape) {
+		h1 {
+			font-size: 6rem;
+			}
+		
+		h2 {
+			font-size: 3rem;
+			line-height: 3rem;
+		}
+	
+		p {
+			font-size: 1rem;
+		}
+		
+		#btns {
+			grid-area: 7 / 11 / 11 / 13;
+			margin-bottom: 3rem;
+			
+			#btnText {
+				font-size: 8rem;
+				line-height: 6rem;
+			}
+	
+			button {
+				height: 2rem;
+				font-size: 1rem;
+			}
+		}
+	}
+	
+	@include break(portrait) {
+		grid-template-columns: repeat(8, 1fr);
+		grid-template-rows: repeat(4, 1fr);
+		
+		h1 {
+			grid-area: 1 / 1 / 2 / 5;
+			font-size: 5rem;
+			}
+			
+		img {
+			grid-area: 1 / 4 / 4 / 9;
+			margin-left: 2rem;
+			align-self: center;
+		}
+		
+		h2 {
+			grid-area: 2 / 1 / 3 / 5;
+			font-size: 2.5rem;
+			line-height: 2rem;
+		}
+	
+		p {
+			grid-area: 3 / 1 / 5 / 5;
+			font-size: 1rem;
+		}
+		
+		#btns {
+			grid-area: 3 / 6 / 4 / 9;
+			align-self: start;
+			margin-top: 2rem;
+			margin-bottom: 0;
+			
+			#btnText {
+				font-size: 6rem;
+				line-height: 4rem;
+			}
+	
+			button {
+				height: 2rem;
+				font-size: 1rem;
+			}
+		}
+	}
+}
